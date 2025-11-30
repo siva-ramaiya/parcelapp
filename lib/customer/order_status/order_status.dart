@@ -83,15 +83,15 @@ class OrderStatusCard extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       elevation: 6,
       child: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.all(10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               'Order ${order['id']}',
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 10),
             ...items.map(
               (item) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -137,7 +137,7 @@ class OrderStatusCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: List.generate(3, (i) {
@@ -150,7 +150,7 @@ class OrderStatusCard extends StatelessWidget {
                         color: active
                             ? statusList[i]['color'] as Color
                             : Colors.grey,
-                        size: 32,
+                        size: 20,
                       ),
                       if (i == status)
                         Container(
@@ -176,24 +176,6 @@ class OrderStatusCard extends StatelessWidget {
                   ),
                 );
               }),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                const Text(
-                  'Total:',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  '₹$total',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 20,
-                  ),
-                ),
-              ],
             ),
           ],
         ),

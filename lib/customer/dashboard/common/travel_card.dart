@@ -104,8 +104,8 @@ class TravelCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: Image.asset(
                           branch['image'],
-                          width: 100,
-                          height: 100,
+                          width: 60,
+                          height: 60,
                           fit: BoxFit.cover,
                         ),
                       ),

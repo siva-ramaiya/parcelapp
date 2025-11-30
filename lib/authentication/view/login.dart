@@ -35,7 +35,7 @@ class _LoginState extends State<Login> {
               children: [
                 const SizedBox(height: 10),
                 Text(
-                  "Login to your \naccount",
+                  "Craving for Homefood",
                   style: Custom_Textstyle.heading4(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -43,7 +43,7 @@ class _LoginState extends State<Login> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "Please sign in to your \naccount",
+                  "Please sign in to your\naccount",
                   style: Custom_Textstyle.bodyLarge(
                     color: Colors.grey,
                     fontWeight: FontWeight.bold,
@@ -53,7 +53,7 @@ class _LoginState extends State<Login> {
 
                 // Email
                 Text(
-                  "Email Address",
+                  "Mobile Number / Email",
                   style: Custom_Textstyle.bodySmall(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -64,7 +64,7 @@ class _LoginState extends State<Login> {
                   title: "Email Address",
                   controller: emailController,
                   keyboardType: TextInputType.emailAddress,
-                  hintText: "asiva1317@gmail.com",
+                  hintText: "asiva1317@gmail.com / 9792456858",
                   validator: (value) =>
                       value!.isEmpty ? 'Enter your email' : null,
                 ),
@@ -168,7 +168,7 @@ class _LoginState extends State<Login> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text("Please sign in to your account "),
+                    const Text("Don't have an account? Register now! "),
                     GestureDetector(
                       onTap: () {
                         Navigator.pushReplacementNamed(context, '/register');

@@ -41,13 +41,6 @@ class VendorProfile extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 25),
-                  Text(
-                    "Shop Profile",
-                    style: Custom_Textstyle.bodySmall(
-                      color: Custom_Color.backgroundColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
                 ],
               ),
             ),

@@ -3,7 +3,6 @@ import 'package:parcel_app/style/cus_textstyle.dart';
 
 import '../../style/cus_color.dart';
 
-
 class CustomTextForm extends StatelessWidget {
   final String title;
   final IconData? prefixIcon;
@@ -37,7 +36,10 @@ class CustomTextForm extends StatelessWidget {
       onChanged: onChanged,
       decoration: InputDecoration(
         hintText: hintText,
-        prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: Colors.grey) : null,
+        prefixIcon: prefixIcon != null
+            ? Icon(prefixIcon, color: Colors.grey)
+            : null,
+        suffixIcon: suffixIcon, // <-- add this line
         filled: true,
         fillColor: Colors.grey[100],
         labelStyle: const TextStyle(
@@ -45,17 +47,23 @@ class CustomTextForm extends StatelessWidget {
           fontWeight: FontWeight.w500,
         ),
         hintStyle: const TextStyle(color: Colors.grey),
-        contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 10,
+          horizontal: 10,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: Colors.grey),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide( color:Custom_Color.bgColor),
+          borderSide: BorderSide(color: Custom_Color.bgColor),
         ),
       ),
-      style: Custom_Textstyle.bodyXSmall(color: Colors.black, fontWeight: FontWeight.bold),
+      style: Custom_Textstyle.bodyXSmall(
+        color: Colors.black,
+        fontWeight: FontWeight.bold,
+      ),
     );
   }
 }

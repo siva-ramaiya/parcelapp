@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../style/cus_color.dart' ;
+import '../../style/cus_color.dart';
 import '../../style/cus_textstyle.dart';
 import '../../widget/button/cuse_button.dart';
 import '../../widget/form_field/cus_textform.dart';
@@ -20,7 +20,7 @@ class _RegisterState extends State<Register> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  
+
   String _selectedRole = 'Customer'; // Default selection
 
   Widget _buildRoleCard(String title, IconData icon, String role) {
@@ -44,7 +44,11 @@ class _RegisterState extends State<Register> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 32, color: isSelected ? const Color(0xFF004B23) : Colors.grey[600]),
+            Icon(
+              icon,
+              size: 32,
+              color: isSelected ? const Color(0xFF004B23) : Colors.grey[600],
+            ),
             const SizedBox(height: 8),
             Text(
               title,
@@ -83,23 +87,47 @@ class _RegisterState extends State<Register> {
               children: [
                 const SizedBox(height: 10),
                 Text(
-                  "Create your new \naccount",
-                    style: Custom_Textstyle.heading5(color: Colors.black, fontWeight: FontWeight.bold)
-
+                  "Welcome!",
+                  style: Custom_Textstyle.heading5(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   "Create an account to start looking for the food you like",
-                    style: Custom_Textstyle.bodyMedium(color: Colors.grey.shade400, fontWeight: FontWeight.bold)
-
+                  style: Custom_Textstyle.bodyMedium(
+                    color: Colors.grey.shade400,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 30),
+
+                // Username
+                Text(
+                  "User Name",
+                  style: Custom_Textstyle.bodySmall(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                CustomTextForm(
+                  title: "User Name",
+                  controller: usernameController,
+                  hintText: "Jeeva ",
+                  validator: (value) =>
+                      value!.isEmpty ? 'Enter your username' : null,
+                ),
+                const SizedBox(height: 16),
 
                 // Email
                 Text(
                   "Email Address",
-                    style: Custom_Textstyle.bodySmall(color: Colors.black, fontWeight: FontWeight.bold)
-
+                  style: Custom_Textstyle.bodySmall(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 CustomTextForm(
@@ -108,51 +136,36 @@ class _RegisterState extends State<Register> {
                   keyboardType: TextInputType.emailAddress,
                   hintText: "asiva1317@gmail.com",
                   validator: (value) =>
-                  value!.isEmpty ? 'Enter your email' : null,
+                      value!.isEmpty ? 'Enter your email' : null,
                 ),
                 const SizedBox(height: 16),
 
-                // Username
+                // number
                 Text(
-                  "User Name",
-                    style: Custom_Textstyle.bodySmall(color: Colors.black, fontWeight: FontWeight.bold)
-
+                  "Mobile Number",
+                  style: Custom_Textstyle.bodySmall(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 CustomTextForm(
-                  title: "User Name",
-                  controller: usernameController,
-                  hintText: "Jeeva ",
+                  title: "Mobile Number",
+                  controller: emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  hintText: "9875254868",
                   validator: (value) =>
-                  value!.isEmpty ? 'Enter your username' : null,
-                ),
-                const SizedBox(height: 16),
-
-                // Role Selection
-                Text(
-                  "Select Role",
-                    style: Custom_Textstyle.bodySmall(color: Colors.black, fontWeight: FontWeight.bold)
-
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildRoleCard('Customer', Icons.person_outline, 'Customer'),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: _buildRoleCard('Vendor', Icons.store_mall_directory_outlined, 'Vendor'),
-                    ),
-                  ],
+                      value!.isEmpty ? 'Enter your Mobile Number' : null,
                 ),
                 const SizedBox(height: 16),
 
                 // Password
                 Text(
                   "Password",
-                    style: Custom_Textstyle.bodySmall(color: Colors.black, fontWeight: FontWeight.bold)
-
+                  style: Custom_Textstyle.bodySmall(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 CustomTextForm(
@@ -161,10 +174,12 @@ class _RegisterState extends State<Register> {
                   obscureText: _obscurePassword,
                   hintText: "********",
                   validator: (value) =>
-                  value!.isEmpty ? 'Enter your password' : null,
+                      value!.isEmpty ? 'Enter your password' : null,
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                      _obscurePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
                     ),
                     onPressed: () {
                       setState(() {
@@ -190,7 +205,10 @@ class _RegisterState extends State<Register> {
                       child: RichText(
                         text: TextSpan(
                           text: "I Agree with ",
-                          style: Custom_Textstyle.bodySmall(color: Colors.grey, fontWeight: FontWeight.bold),
+                          style: Custom_Textstyle.bodySmall(
+                            color: Colors.grey,
+                            fontWeight: FontWeight.bold,
+                          ),
 
                           children: const [
                             TextSpan(
@@ -198,19 +216,22 @@ class _RegisterState extends State<Register> {
                               style: TextStyle(
                                 color: Color(0xFF004B23),
                                 fontWeight: FontWeight.w600,
-                                  fontFamily: "Inter"
+                                fontFamily: "Inter",
                               ),
                             ),
                             TextSpan(
                               text: "and ",
-                              style: TextStyle(color: Colors.grey, fontFamily: "Inter"),
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontFamily: "Inter",
+                              ),
                             ),
                             TextSpan(
                               text: "Privacy Policy",
                               style: TextStyle(
                                 color: Color(0xFF004B23),
                                 fontWeight: FontWeight.w600,
-                                  fontFamily: "Inter"
+                                fontFamily: "Inter",
                               ),
                             ),
                           ],
@@ -233,27 +254,37 @@ class _RegisterState extends State<Register> {
                         if (!_agreeToTerms) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text("Please agree to the terms and conditions"),
+                              content: Text(
+                                "Please agree to the terms and conditions",
+                              ),
                               backgroundColor: Colors.red,
                             ),
                           );
                           return;
                         }
-                        
+
                         // Here you would typically make an API call to register the user
                         // with the selected role (_selectedRole)
                         print('Registering as: $_selectedRole');
-                        
+
                         // Navigate based on role
                         if (_selectedRole == 'Customer') {
-                          Navigator.pushReplacementNamed(context, '/mainscreen');
+                          Navigator.pushReplacementNamed(
+                            context,
+                            '/mainscreen',
+                          );
                         } else {
-                          Navigator.pushReplacementNamed(context, '/vdashboard');
+                          Navigator.pushReplacementNamed(
+                            context,
+                            '/vdashboard',
+                          );
                         }
-                        
+
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text('Registered successfully as $_selectedRole'),
+                            content: Text(
+                              'Registered successfully as $_selectedRole',
+                            ),
                             backgroundColor: const Color(0xFF004B23),
                           ),
                         );
@@ -297,13 +328,13 @@ class _RegisterState extends State<Register> {
                     GestureDetector(
                       onTap: () {
                         Navigator.pushNamed(context, '/login');
-                       },
+                      },
                       child: const Text(
                         "Sign In",
                         style: TextStyle(
                           color: Color(0xFF004B23),
                           fontWeight: FontWeight.bold,
-                            fontFamily: "Inter"
+                          fontFamily: "Inter",
                         ),
                       ),
                     ),

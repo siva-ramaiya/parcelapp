@@ -160,7 +160,6 @@ class _DashboardState extends State<Dashboard> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Icon(Icons.edit, color: Colors.white, size: 16),
                       ],
                     ),
                   ],
@@ -185,6 +184,12 @@ class _DashboardState extends State<Dashboard> {
                       icon: Icons.restaurant,
                       title: 'I am Cooking Today',
                       routeName: AppRoutes.cookingTime,
+                    ),
+                    _buildMenuItem(
+                      context: context,
+                      icon: Icons.restaurant,
+                      title: 'Pooling Wallet',
+                      routeName: AppRoutes.wallet,
                     ),
                     _buildMenuItem(
                       context: context,
@@ -215,6 +220,12 @@ class _DashboardState extends State<Dashboard> {
                       icon: Icons.event_note_sharp,
                       title: 'FAQ',
                       routeName: AppRoutes.cusfaq,
+                    ),
+                    _buildMenuItem(
+                      context: context,
+                      icon: Icons.event_note_sharp,
+                      title: 'My Order',
+                      routeName: AppRoutes.orderstaus,
                     ),
                   ],
                 ),
@@ -257,11 +268,8 @@ class _DashboardState extends State<Dashboard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DashboardHeader(onSortPressed: _openSortDrawer),
-
             KitchenToggleButtons(onToggle: _onKitchenTypeChanged),
-
             const SizedBox(height: 10),
-
             // ---------------- DATE & TIME FILTER ROW ----------------
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -293,7 +301,6 @@ class _DashboardState extends State<Dashboard> {
                     ),
                   ),
                 ),
-
                 // Time Filter Button
                 InkWell(
                   onTap: pickTime,
@@ -323,13 +330,13 @@ class _DashboardState extends State<Dashboard> {
                 ),
               ],
             ),
-
             const SizedBox(height: 10),
-
-            // Show card based on toggle selection
-            _selectedKitchenType == 'Workplace/Society'
-                ? WorkplaceCard()
-                : TravelCard(),
+            // Show card based on toggle selection (scrollable only)
+            Expanded(
+              child: _selectedKitchenType == 'Workplace/Society'
+                  ? WorkplaceCard()
+                  : TravelCard(),
+            ),
           ],
         ),
       ),

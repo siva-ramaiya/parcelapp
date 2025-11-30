@@ -164,13 +164,17 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: isPaid ? Colors.blue[100] : Colors.orange[100],
+                        color: isPaid
+                            ? const Color.fromARGB(255, 176, 179, 178)
+                            : const Color.fromARGB(255, 3, 183, 102),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
                         order['status'],
                         style: TextStyle(
-                          color: isPaid ? Colors.blue[800] : Colors.orange[800],
+                          color: isPaid
+                              ? const Color.fromARGB(255, 255, 255, 255)
+                              : const Color.fromARGB(255, 255, 255, 255),
                           fontSize: 12,
                         ),
                       ),
@@ -215,7 +219,7 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
                   );
                 },
                 child: const Text(
-                  "Delivered Order",
+                  "Recieved",
                   style: TextStyle(color: Colors.white),
                 ),
               ),
@@ -242,9 +246,11 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: ParcelAppbar(
-        title: "My Order",
-        leadingIcon: Icons.arrow_back_ios_new,
-        onLeadingPressed: () => Navigator.pop(context),
+        title: 'Customer Order',
+        leadingIcon: (Icons.arrow_back_ios_new),
+        onLeadingPressed: () {
+          Navigator.pushReplacementNamed(context, '/mainscreen');
+        },
       ),
       body: Column(
         children: [

@@ -106,15 +106,15 @@ class DashboardHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Home-cooked",
-                style: Custom_Textstyle.heading3(
+                "Home-cooked Because nothing \n beats food made with love.",
+                style: Custom_Textstyle.heading5(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
                 "Just for You ❤️",
-                style: Custom_Textstyle.heading3(
+                style: Custom_Textstyle.heading5(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                 ),
@@ -129,15 +129,15 @@ class DashboardHeader extends StatelessWidget {
           bottom: 25,
           child: Row(
             children: [
-              const Icon(Icons.timer, color: Colors.white, size: 18),
-              const SizedBox(width: 5),
-              Text(
-                "Fast delivery • Fresh ingredients",
-                style: Custom_Textstyle.caption(
-                  color: Colors.white.withOpacity(0.9),
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              // const Icon(Icons.timer, color: Colors.white, size: 18),
+              // const SizedBox(width: 5),
+              // Text(
+              //   "Fast delivery • Fresh ingredients",
+              //   style: Custom_Textstyle.caption(
+              //     color: Colors.white.withOpacity(0.9),
+              //     fontWeight: FontWeight.bold,
+              //   ),
+              // ),
             ],
           ),
         ),

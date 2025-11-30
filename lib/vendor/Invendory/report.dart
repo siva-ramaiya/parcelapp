@@ -216,27 +216,104 @@ class IncentivesScreen extends StatelessWidget {
 
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
-          Text(
-            "Weekly:  Complete 40 orders this week → Earn ₹100",
-            style: TextStyle(fontSize: 15),
+        children: [
+          // WEEKLY
+          RichText(
+            text: TextSpan(
+              style: const TextStyle(color: Colors.black, fontSize: 15),
+              children: [
+                const TextSpan(text: "Weekly:  Complete "),
+                TextSpan(
+                  text: "40",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    color: Colors.blue,
+                  ),
+                ),
+                const TextSpan(text: " orders this week → Earn "),
+                TextSpan(
+                  text: "₹100",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    color: Colors.green,
+                  ),
+                ),
+              ],
+            ),
           ),
-          SizedBox(height: 10),
 
-          Text(
-            "Monthly:  Complete 200 orders this month → Earn ₹500\nThis is in addition to weekly rewards.",
-            style: TextStyle(fontSize: 15),
+          const SizedBox(height: 10),
+
+          // MONTHLY
+          RichText(
+            text: TextSpan(
+              style: const TextStyle(color: Colors.black, fontSize: 15),
+              children: [
+                const TextSpan(text: "Monthly:  Complete "),
+                TextSpan(
+                  text: "200",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    color: Colors.blue,
+                  ),
+                ),
+                const TextSpan(text: " orders this month → Earn "),
+                TextSpan(
+                  text: "₹500",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    color: Colors.green,
+                  ),
+                ),
+                const TextSpan(
+                  text: "\nThis is in addition to weekly rewards.",
+                ),
+              ],
+            ),
           ),
-          SizedBox(height: 10),
 
-          Text(
-            "Lifetime:  Complete 40,000 total orders →\nGet a Gift Hamper worth ₹ 1,00,000\nThis is in addition to weekly + monthly you already earned.",
-            style: TextStyle(fontSize: 15),
+          const SizedBox(height: 10),
+
+          // LIFETIME
+          RichText(
+            text: TextSpan(
+              style: const TextStyle(color: Colors.black, fontSize: 15),
+              children: [
+                const TextSpan(text: "Lifetime:  Complete "),
+                TextSpan(
+                  text: "40,000",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    color: Colors.blue,
+                  ),
+                ),
+                const TextSpan(
+                  text: " total orders →\nGet a Gift Hamper worth ",
+                ),
+                TextSpan(
+                  text: "₹1,00,000",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    color: Colors.green,
+                  ),
+                ),
+                const TextSpan(
+                  text:
+                      "\nThis is in addition to weekly + monthly you already earned.",
+                ),
+              ],
+            ),
           ),
 
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
 
-          Center(
+          const Center(
             child: Text(
               "Every order brings you closer to bigger rewards!",
               style: TextStyle(fontWeight: FontWeight.w500, color: Colors.grey),

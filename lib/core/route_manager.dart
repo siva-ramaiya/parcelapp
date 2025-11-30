@@ -4,8 +4,9 @@ import 'package:parcel_app/splashscreen/splashscreen.dart';
 import 'package:parcel_app/vendor/Invendory/report.dart';
 import 'package:parcel_app/vendor/dashboard/dashboard.dart';
 import 'package:parcel_app/vendor/faq/faq.dart';
-import 'package:parcel_app/vendor/orders/orders.dart';
+import 'package:parcel_app/vendor/orders/customer_orders.dart';
 import 'package:parcel_app/vendor/profile/profile.dart';
+import 'package:parcel_app/vendor/wallet/wallet_screen.dart';
 import '../authentication/view/change_password.dart';
 import '../authentication/view/forgot_password.dart';
 import '../authentication/view/login.dart';
@@ -26,6 +27,8 @@ import '../vendor/referral/referral_program_screen.dart';
 class AppRouteManager {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case AppRoutes.wallet:
+        return MaterialPageRoute(builder: (_) => const WalletScreen());
       case AppRoutes.splashscreen:
         return _buildRoute(const Splash(), settings);
       case AppRoutes.login:

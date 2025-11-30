@@ -15,6 +15,8 @@ class _CookingTimeScreenState extends State<CookingTimeScreen>
   late TabController _tabController;
   bool isVeg = true;
   bool isHalal = false;
+  bool istravel = false;
+
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _priceController = TextEditingController();
@@ -156,13 +158,13 @@ class _CookingTimeScreenState extends State<CookingTimeScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'Parcel',
-                  style: Custom_Textstyle.bodySmall(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                // Text(
+                //   'Parcel',
+                //   style: Custom_Textstyle.bodySmall(
+                //     color: Colors.black,
+                //     fontWeight: FontWeight.bold,
+                //   ),
+                // ),
                 const SizedBox(height: 10),
                 TextField(
                   controller: _titleController,
@@ -184,13 +186,13 @@ class _CookingTimeScreenState extends State<CookingTimeScreen>
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Veg / Non-Veg:',
-                      style: Custom_Textstyle.bodySmall(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    // Text(
+                    //   'Veg / Non-Veg:',
+                    //   style: Custom_Textstyle.bodySmall(
+                    //     color: Colors.black,
+                    //     fontWeight: FontWeight.bold,
+                    //   ),
+                    // ),
                     const SizedBox(height: 10),
                     Row(
                       children: [
@@ -307,7 +309,7 @@ class _CookingTimeScreenState extends State<CookingTimeScreen>
                 ),
                 const SizedBox(height: 8),
                 Container(
-                  height: 150,
+                  height: 200,
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey),
                     borderRadius: BorderRadius.circular(4),
@@ -367,6 +369,30 @@ class _CookingTimeScreenState extends State<CookingTimeScreen>
                           ],
                         ),
                       ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 10,
+                                  ),
+                                  labelStyle: Custom_Textstyle.labelMedium(
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+
+                                  labelText: 'Registered building Name',
+                                  border: OutlineInputBorder(),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -418,13 +444,13 @@ class _CookingTimeScreenState extends State<CookingTimeScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'Train / Bus',
-                  style: Custom_Textstyle.bodySmall(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                // Text(
+                //   'Train / Bus',
+                //   style: Custom_Textstyle.bodySmall(
+                //     color: Colors.black,
+                //     fontWeight: FontWeight.bold,
+                //   ),
+                // ),
                 const SizedBox(height: 10),
                 TextField(
                   controller: _titleController,
@@ -445,13 +471,13 @@ class _CookingTimeScreenState extends State<CookingTimeScreen>
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Veg / Non-Veg:',
-                      style: Custom_Textstyle.bodySmall(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    // Text(
+                    //   'Veg / Non-Veg:',
+                    //   style: Custom_Textstyle.bodySmall(
+                    //     color: Colors.black,
+                    //     fontWeight: FontWeight.bold,
+                    //   ),
+                    // ),
                     const SizedBox(height: 10),
                     Row(
                       children: [
@@ -538,10 +564,53 @@ class _CookingTimeScreenState extends State<CookingTimeScreen>
                   ),
                 ),
                 const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Text(
+                      istravel ? 'Bus' : 'Train',
+                      style: Custom_Textstyle.labelMedium(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    // MAIN SWITCH (Bus/Train)
+                    Switch(
+                      value: istravel,
+                      onChanged: (value) {
+                        setState(() {
+                          istravel = value;
+                          // When switching to Bus, turn off Halal
+                          if (istravel) {
+                            isHalal = false;
+                          }
+                        });
+                      },
+                      activeColor: Colors.green,
+                      inactiveThumbColor: Colors.red,
+                    ),
+                  ],
+                ),
+
                 TextField(
                   controller: _trainNumberController,
                   decoration: InputDecoration(
-                    labelText: 'Train Display Name/Number and Travel Route',
+                    labelText: 'Train Name/Number & Bus Number',
+                    border: OutlineInputBorder(),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 10,
+                    ),
+                    labelStyle: Custom_Textstyle.labelMedium(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _trainNumberController,
+                  decoration: InputDecoration(
+                    labelText: 'Travel Route',
                     border: OutlineInputBorder(),
                     contentPadding: EdgeInsets.symmetric(
                       horizontal: 10,

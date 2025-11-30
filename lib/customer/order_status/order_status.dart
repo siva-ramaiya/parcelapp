@@ -151,7 +151,7 @@ class _MyOrder extends State<MyOrder> with SingleTickerProviderStateMixin {
                       child: Text(
                         order['status'],
                         style: TextStyle(
-                          color: Colors.blue[800],
+                          color: const Color.fromARGB(255, 140, 142, 144),
                           fontWeight: FontWeight.w500,
                         ),
                       ),

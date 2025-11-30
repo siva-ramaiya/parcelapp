@@ -6,6 +6,7 @@ class AppRoutes {
   static const String forgotpassword = '/forgotpassword';
   static const String otpverification = '/otpverification';
   static const String changepassword = '/changepassword';
+  static const String wallet = "/wallet";
 
   // Main Navigation
   static const String mainscreen = '/mainscreen';

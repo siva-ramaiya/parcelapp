@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../style/cus_color.dart';
 import '../../../style/cus_textstyle.dart';
 import '../../../widget/star_rating_widget.dart';
@@ -11,64 +10,43 @@ class WorkplaceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     List<Map<String, dynamic>> branches = [
       {
+        'image': 'assets/image/launcher.png',
+        'train': '07234 Rajdhani Express',
         "branch": "AMR Tech Park",
-        "kitchen": "Nasreen's Kitchen",
-        "rating": 4,
+        "kitchen": "Safreen's Kitchen",
+        "rating": 4.0,
         "avgCost": "₹80/-",
-        "distance": "0.2 km",
-        "deliveryTime": "20 min",
+        "distance": " Bangalure",
         "isVeg": true,
+        "deliveryTime": "10.30",
       },
       {
+        'image': 'assets/image/launcher.png',
+        'train': '07235 Mumbai Express',
         "branch": "Raja Apartment",
-        "kitchen": "Den's Kitchen",
+        "kitchen": "Meeenu's Kitchen",
         "rating": 4.9,
         "avgCost": "₹50/-",
-        "distance": "0.5 km",
-        "deliveryTime": "30 min",
+        "distance": "Chennai ",
         "isVeg": false,
+        "deliveryTime": "12:30",
       },
       {
+        'image': 'assets/image/launcher.png',
+        'train': '06734 Pothigai Express',
         "branch": "Ofward college",
-        "kitchen": "Anthaia's Kitchen",
+        "kitchen": "Naveen's Kitchen",
         "rating": 4.5,
         "avgCost": "₹40/-",
-        "distance": "0.3 km",
-        "deliveryTime": "22 min",
+        "distance": "Madurai",
         "isVeg": true,
-      },
-      {
-        "branch": "Ofward college",
-        "kitchen": "Anthaia's Kitchen",
-        "rating": 4.5,
-        "avgCost": "₹40/-",
-        "distance": "0.3 km",
-        "deliveryTime": "22 min",
-        "isVeg": true,
-      },
-      {
-        "branch": "Ofward college",
-        "kitchen": "Anthaia's Kitchen",
-        "rating": 4.5,
-        "avgCost": "₹40/-",
-        "distance": "0.3 km",
-        "deliveryTime": "22 min",
-        "isVeg": true,
-      },
-      {
-        "branch": "Ofward college",
-        "kitchen": "Anthaia's Kitchen",
-        "rating": 4.5,
-        "avgCost": "₹40/-",
-        "distance": "0.3 km",
-        "deliveryTime": "22 min",
-        "isVeg": true,
+        "deliveryTime": "1.00",
       },
     ];
 
     return ListView.builder(
       shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
+      physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       itemCount: branches.length,
       itemBuilder: (context, index) {
@@ -98,17 +76,29 @@ class WorkplaceCard extends StatelessWidget {
                 ],
               ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 10,
-                ),
+                padding: const EdgeInsets.all(10),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    /// ROUNDED IMAGE
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        branch['image'],
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+
+                    const SizedBox(width: 12),
+
+                    /// DETAILS SECTION
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          /// Kitchen + Veg/Non-Veg
+                          /// KITCHEN + VEG/NON-VEG
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -142,7 +132,7 @@ class WorkplaceCard extends StatelessWidget {
 
                           const SizedBox(height: 8),
 
-                          /// Star Rating + Halal + Distance + Time
+                          /// RATING + HALAL + DISTANCE
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -163,14 +153,12 @@ class WorkplaceCard extends StatelessWidget {
                                   ),
                                 ],
                               ),
-
-                              /// DISTANCE + TIME (NEW UI)
                               Row(
                                 children: [
-                                  Icon(
+                                  const Icon(
                                     Icons.location_on_outlined,
                                     color: Colors.orange,
-                                    size: 18,
+                                    size: 20,
                                   ),
                                   const SizedBox(width: 3),
                                   Text(
@@ -180,21 +168,28 @@ class WorkplaceCard extends StatelessWidget {
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(width: 10),
-                                  Icon(
-                                    Icons.access_time,
-                                    color: Colors.orange,
-                                    size: 18,
-                                  ),
-                                  const SizedBox(width: 3),
-                                  Text(
-                                    branch["deliveryTime"],
-                                    style: Custom_Textstyle.captionSmall(
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
                                 ],
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 10),
+
+                          /// DELIVERY TIME
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.timer,
+                                color: Colors.green,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                "Delivery in ${branch["deliveryTime"]}",
+                                style: Custom_Textstyle.caption(
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ],
                           ),

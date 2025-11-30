@@ -10,40 +10,43 @@ class TravelCard extends StatelessWidget {
   Widget build(BuildContext context) {
     List<Map<String, dynamic>> branches = [
       {
+        'image': 'assets/image/launcher.png',
         'train': '07234 Rajdhani Express',
         "branch": "AMR Tech Park",
         "kitchen": "Safreen's Kitchen",
-        "rating": 4,
+        "rating": 4.0,
         "avgCost": "₹80/-",
-        "distance": "Coach A5 Seat 23",
+        "distance": "Chennai to Bangalure",
         "isVeg": true,
-        "deliveryTime": "25 min",
+        "deliveryTime": "10.30",
       },
       {
+        'image': 'assets/image/launcher.png',
         'train': '07235 Mumbai Express',
         "branch": "Raja Apartment",
         "kitchen": "Meeenu's Kitchen",
         "rating": 4.9,
         "avgCost": "₹50/-",
-        "distance": "Coach D4 Seat 22",
+        "distance": "Chennai to Tenkasi",
         "isVeg": false,
-        "deliveryTime": "30 min",
+        "deliveryTime": "12:30",
       },
       {
+        'image': 'assets/image/launcher.png',
         'train': '06734 Pothigai Express',
         "branch": "Ofward college",
         "kitchen": "Naveen's Kitchen",
         "rating": 4.5,
         "avgCost": "₹40/-",
-        "distance": "Coach A1 Seat 18",
+        "distance": "Madurai To Chennai",
         "isVeg": true,
-        "deliveryTime": "20 min",
+        "deliveryTime": "1.00",
       },
     ];
 
     return ListView.builder(
       shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
+      physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       itemCount: branches.length,
       itemBuilder: (context, index) {
@@ -73,115 +76,137 @@ class TravelCard extends StatelessWidget {
                 ],
               ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 10,
-                ),
-                child: Column(
+                padding: const EdgeInsets.all(10),
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    /// TRAIN NAME
-                    Center(
-                      child: Text(
-                        branch["train"],
-                        style: Custom_Textstyle.caption(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    /// ROUNDED IMAGE
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        branch['image'],
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
                       ),
                     ),
-                    const SizedBox(height: 8),
 
-                    /// KITCHEN + VEG/NON-VEG
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          branch["kitchen"],
-                          style: Custom_Textstyle.caption(
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            Image.asset(
-                              branch["isVeg"]
-                                  ? "assets/image/veg.png"
-                                  : "assets/image/nveg.png",
-                              height: 12,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              branch["isVeg"] ? "Pure Veg" : "Non-Veg",
+                    const SizedBox(width: 12),
+
+                    /// DETAILS SECTION
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          /// TRAIN NAME
+                          Center(
+                            child: Text(
+                              branch["train"],
                               style: Custom_Textstyle.caption(
                                 color: Colors.black,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                          ],
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    /// RATING + HALAL + DISTANCE
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            StarRating(
-                              rating: branch["rating"].toDouble(),
-                              color: Colors.orange,
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              branch["isVeg"] ? "" : "Halal",
-                              style: Custom_Textstyle.caption(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.location_on_outlined,
-                              color: Colors.orange,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 3),
-                            Text(
-                              branch["distance"],
-                              style: Custom_Textstyle.captionSmall(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    /// DELIVERY TIME (ADDED HERE)
-                    Row(
-                      children: [
-                        const Icon(Icons.timer, color: Colors.green, size: 20),
-                        const SizedBox(width: 5),
-                        Text(
-                          "Delivery in ${branch["deliveryTime"]}",
-                          style: Custom_Textstyle.caption(
-                            color: Colors.green,
-                            fontWeight: FontWeight.bold,
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 8),
+
+                          /// KITCHEN + VEG/NON-VEG
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                branch["kitchen"],
+                                style: Custom_Textstyle.caption(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Row(
+                                children: [
+                                  Image.asset(
+                                    branch["isVeg"]
+                                        ? "assets/image/veg.png"
+                                        : "assets/image/nveg.png",
+                                    height: 12,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    branch["isVeg"] ? "Pure Veg" : "Non-Veg",
+                                    style: Custom_Textstyle.caption(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 8),
+
+                          /// RATING + HALAL + DISTANCE
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  StarRating(
+                                    rating: branch["rating"].toDouble(),
+                                    color: Colors.orange,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    branch["isVeg"] ? "" : "Halal",
+                                    style: Custom_Textstyle.caption(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.location_on_outlined,
+                                    color: Colors.orange,
+                                    size: 20,
+                                  ),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                    branch["distance"],
+                                    style: Custom_Textstyle.captionSmall(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 10),
+
+                          /// DELIVERY TIME
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.timer,
+                                color: Colors.green,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                "Delivery in ${branch["deliveryTime"]}",
+                                style: Custom_Textstyle.caption(
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),

@@ -187,7 +187,7 @@ class _DashboardState extends State<Dashboard> {
                     ),
                     _buildMenuItem(
                       context: context,
-                      icon: Icons.restaurant,
+                      icon: Icons.wallet_giftcard,
                       title: 'Pooling Wallet',
                       routeName: AppRoutes.wallet,
                     ),
@@ -221,12 +221,12 @@ class _DashboardState extends State<Dashboard> {
                       title: 'FAQ',
                       routeName: AppRoutes.cusfaq,
                     ),
-                    _buildMenuItem(
-                      context: context,
-                      icon: Icons.event_note_sharp,
-                      title: 'My Order',
-                      routeName: AppRoutes.orderstaus,
-                    ),
+                    // _buildMenuItem(
+                    //   context: context,
+                    //   icon: Icons.event_note_sharp,
+                    //   title: 'My Order',
+                    //   routeName: AppRoutes.orderstaus,
+                    // ),
                   ],
                 ),
               ),

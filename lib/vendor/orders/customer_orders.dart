@@ -26,6 +26,18 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
     },
   ];
 
+  final List<Map<String, dynamic>> acceptedOrders = [
+    {
+      'id': '#ORD12346',
+      'status': 'Accepted',
+      'items': '2 Items',
+      'date': 'Oct 29, 2023',
+      'amount': '99.00',
+      'vendorLocation': 'Los Angeles, CA',
+      'trackingNumber': 'TRK987654321',
+    },
+  ];
+
   final List<Map<String, dynamic>> completOrders = [
     {
       'id': '#ORD12345',
@@ -41,7 +53,7 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
   }
 
   @override
@@ -204,32 +216,43 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
 
             const SizedBox(height: 16),
 
-            if (isPaid) ...[
+            if (order['status'] == 'In Transit') ...[
               const Divider(),
               const SizedBox(height: 12),
-
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.orange,
                   minimumSize: const Size(double.infinity, 45),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
                 ),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Order marked as Delivered")),
+                    const SnackBar(content: Text("Order marked as Received")),
                   );
                 },
                 child: const Text(
-                  "Recieved",
+                  "Recived",
                   style: TextStyle(color: Colors.white),
                 ),
               ),
-            ] else ...[
+            ] else if (order['status'] == 'Accepted') ...[
+              const Divider(),
+              const SizedBox(height: 12),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Custom_Color.primarybutton,
+                  backgroundColor: Colors.green,
                   minimumSize: const Size(double.infinity, 45),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Order marked as Completed")),
+                  );
+                },
                 child: const Text(
                   "Complete",
                   style: TextStyle(color: Colors.white),
@@ -258,11 +281,12 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
             color: Colors.white,
             child: TabBar(
               controller: _tabController,
-              indicatorColor: Colors.orange,
+              indicatorColor: Custom_Color.primaryColor,
               labelColor: Colors.orange,
               unselectedLabelColor: Colors.grey,
               tabs: const [
-                Tab(text: "Purchased"),
+                Tab(text: "New Orders"),
+                Tab(text: "Accepted Orders"),
                 Tab(text: "Sold Orders"),
               ],
             ),
@@ -273,15 +297,23 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
               controller: _tabController,
               children: [
                 newOrders.isEmpty
-                    ? const Center(child: Text("No paid orders found"))
+                    ? const Center(child: Text("No new orders found"))
                     : ListView.builder(
                         itemCount: newOrders.length,
                         itemBuilder: (_, i) =>
                             _buildOrderCard(newOrders[i], isPaid: true),
                       ),
 
+                acceptedOrders.isEmpty
+                    ? const Center(child: Text("No accepted orders found"))
+                    : ListView.builder(
+                        itemCount: acceptedOrders.length,
+                        itemBuilder: (_, i) =>
+                            _buildOrderCard(acceptedOrders[i], isPaid: true),
+                      ),
+
                 completOrders.isEmpty
-                    ? const Center(child: Text("No unpaid orders"))
+                    ? const Center(child: Text("No sold orders found"))
                     : ListView.builder(
                         itemCount: completOrders.length,
                         itemBuilder: (_, i) =>

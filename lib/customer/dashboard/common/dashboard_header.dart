@@ -106,19 +106,13 @@ class DashboardHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Home-cooked Because nothing \n beats food made with love.",
+                "Home-cooked \nBecause nothing beats food \nmade with love ❤️",
                 style: Custom_Textstyle.heading5(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              Text(
-                "Just for You ❤️",
-                style: Custom_Textstyle.heading5(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+
             ],
           ),
         ),

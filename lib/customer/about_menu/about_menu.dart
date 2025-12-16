@@ -37,7 +37,7 @@ class _AboutMenuState extends State<AboutMenu> {
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
-                  icon: Icon(Icons.remove, size: 15),
+                  icon: Icon(Icons.remove, size: 20),
                   onPressed: () {
                     setState(() {
                       final current = item["qty"] as int;
@@ -81,22 +81,18 @@ class _AboutMenuState extends State<AboutMenu> {
                 item["qty"] = 1;
               });
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Custom_Color.primaryColor.withOpacity(0.1),
-              foregroundColor: Custom_Color.primaryColor,
-              side: BorderSide.none,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
-              ),
-              elevation: 0,
-              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 6),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Custom_Color.primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+        ),
+        elevation: 4,
+      ),
             child: Text(
               "Add",
-              style: Custom_Textstyle.labelSmall(
-                color: Custom_Color.primaryColor,
+              style: Custom_Textstyle.bodyMedium(
+                color: Custom_Color.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -106,6 +102,7 @@ class _AboutMenuState extends State<AboutMenu> {
   List<Map<String, dynamic>> menuItems = [
     {
       "name": "Idly",
+      "description": "Soft idly with sambar & chutney",
       'image': 'assets/image/idly.png',
       "rating": 4.5,
       "price": "₹50",
@@ -117,6 +114,7 @@ class _AboutMenuState extends State<AboutMenu> {
     },
     {
       "name": "Masala dosa",
+      "description": "Crispy dosa stuffed with masala",
       'image': 'assets/image/dosa.png',
       "rating": 4.2,
       "price": "₹80",
@@ -128,6 +126,7 @@ class _AboutMenuState extends State<AboutMenu> {
     },
     {
       "name": "Meals",
+      "description": "South Indian full meals",
       'image': 'assets/image/meals.png',
       "rating": 4.5,
       "price": "₹150",
@@ -139,6 +138,7 @@ class _AboutMenuState extends State<AboutMenu> {
     },
     {
       "name": "Pizza",
+      "description": "Cheesy veg pizza",
       'image': 'assets/image/idly.png',
       "rating": 4.5,
       "price": "₹80",
@@ -150,6 +150,7 @@ class _AboutMenuState extends State<AboutMenu> {
     },
     {
       "name": "Burger",
+      "description": "Veg burger with fries",
       'image': 'assets/image/burger.png',
       "rating": 4.5,
       "price": "₹50",
@@ -160,7 +161,6 @@ class _AboutMenuState extends State<AboutMenu> {
       "qty": 1,
     },
   ];
-
   @override
   Widget build(BuildContext context) {
     // Get the kitchen name from the route parameters if not provided directly
@@ -193,170 +193,103 @@ class _AboutMenuState extends State<AboutMenu> {
                   separatorBuilder: (_, __) => SizedBox(height: 5),
                   itemBuilder: (context, index) {
                     var item = menuItems[index];
+
                     return Container(
-                      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 5),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(5),
+                        borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2),
+                            color: Colors.black.withOpacity(0.06),
+                            blurRadius: 8,
+                            offset: const Offset(0, 3),
                           ),
                         ],
+                        border: Border.all(color: Colors.grey.shade200),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Item Image
+                          // Colored stripe + veg / non‑veg dot
                           Container(
-                            width: 60,
-                            height: 60,
-                            margin: EdgeInsets.only(right: 5),
+                            width: 6,
+                            height: 110,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(5),
-                              image: DecorationImage(
-                                image: AssetImage(item['image']),
-                                fit: BoxFit.cover,
+                              color: item["isVeg"] ? Colors.green : Colors.red,
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(12),
+                                bottomLeft: Radius.circular(12),
                               ),
                             ),
                           ),
-                          // Item Details
+
                           Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Item Name + Rating
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        item["name"],
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Top row: name + Add / qty
+                                  Row(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          item["name"],
+                                          style: Custom_Textstyle.bodySmall(
+                                            color: Colors.black,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+
+                                      // Stylish Add / qty pill
+                                      _buildQuantityControls(item, context),
+                                    ],
+                                  ),
+
+                                  const SizedBox(height: 4),
+
+                                  // Description row with small veg icon
+                                  Row(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+
+                                      Expanded(
+                                        child: Text(
+                                          item["description"],
+                                          style: Custom_Textstyle.bodyXSmall(
+                                            color: Colors.grey[700]!,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+                                  const SizedBox(height: 6),
+
+                                  // Price row
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        item["price"],
                                         style: Custom_Textstyle.bodySmall(
                                           color: Colors.black,
-                                          fontWeight: FontWeight.bold,
+                                          fontWeight: FontWeight.w700,
                                         ),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
                                       ),
-                                    ),
-                                    // Add button or qty controls
-                                    _buildQuantityControls(item, context),
-                                  ],
-                                ),
 
-                                SizedBox(height: 5),
-
-                                // Rating
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.star,
-                                      size: 15,
-                                      color: Colors.orange,
-                                    ),
-                                    SizedBox(width: 3),
-                                    Text(
-                                      item["rating"].toString(),
-                                      style: Custom_Textstyle.bodySmall(
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-
-                                SizedBox(height: 5),
-
-                                // Price
-                                Text(
-                                  item["price"],
-                                  style: Custom_Textstyle.bodySmall(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold,
+                                    ],
                                   ),
-                                ),
-
-                                SizedBox(height: 5),
-
-                                // Tag + Veg icon + Preorder
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    // Tag + Veg Icon
-                                    Row(
-                                      children: [
-                                        Container(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 5,
-                                            vertical: 2,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: Colors.green.withOpacity(
-                                              0.1,
-                                            ),
-                                            borderRadius: BorderRadius.circular(
-                                              4,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            item["tag"],
-                                            style:
-                                                Custom_Textstyle.captionSmall(
-                                                  color: Colors.green,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                          ),
-                                        ),
-                                        // SizedBox(width: 5),
-                                        // Image.asset(
-                                        //   item["isVeg"]
-                                        //       ? 'assets/image/veg.png'
-                                        //       : 'assets/image/nveg.png',
-                                        //   height: 12 * 0.8,
-                                        //   width: 12 * 0.8,
-                                        // ),
-                                      ],
-                                    ),
-
-                                    // Pre-order Badge
-                                    Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 7,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: Colors.orange.withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.access_time_filled_sharp,
-                                            color: Colors.orange,
-                                            size: 15,
-                                          ),
-                                          SizedBox(width: 3),
-                                          Text(
-                                            "Pre-order",
-                                            style:
-                                                Custom_Textstyle.captionSmall(
-                                                  color: Colors.orange,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ],

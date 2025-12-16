@@ -20,7 +20,19 @@ class _DashboardState extends State<Dashboard> {
 
   // NEW - date & time filters
   DateTime selectedDate = DateTime.now();
-  TimeOfDay selectedTime = TimeOfDay.now();
+
+  // Time slot dropdown
+  final List<String> timeSlots = [
+    'Early Morning - 3:00 to 7:00',
+    'Breakfast - 7:00 to 11:00',
+    'Brunch - 11:00 to 13:00',
+    'Lunch - 13:00 to 16:00',
+    'Snacks - 16:00 to 19:00',
+    'Dinner - 19:00 to 23:00',
+    'Mid Night - 23:00 to 3:00',
+  ];
+
+  String selectedTimeSlot = 'Early Morning - 3:00 to 7:00';
 
   void _onKitchenTypeChanged(String type) {
     setState(() {
@@ -42,20 +54,6 @@ class _DashboardState extends State<Dashboard> {
     if (result != null) {
       setState(() {
         selectedDate = result;
-      });
-    }
-  }
-
-  // ------------ NEW TIME PICKER ---------------
-  Future<void> pickTime() async {
-    TimeOfDay? result = await showTimePicker(
-      context: context,
-      initialTime: selectedTime,
-    );
-
-    if (result != null) {
-      setState(() {
-        selectedTime = result;
       });
     }
   }
@@ -108,11 +106,6 @@ class _DashboardState extends State<Dashboard> {
     // Format Date
     String formattedDate =
         "${selectedDate.day}/${selectedDate.month}/${selectedDate.year}";
-
-    // Format Time
-    final hour = selectedTime.hourOfPeriod;
-    final minute = selectedTime.minute.toString().padLeft(2, '0');
-    final amPm = selectedTime.period == DayPeriod.am ? "AM" : "PM";
 
     return WillPopScope(
       onWillPop: () async {
@@ -221,12 +214,6 @@ class _DashboardState extends State<Dashboard> {
                       title: 'FAQ',
                       routeName: AppRoutes.cusfaq,
                     ),
-                    // _buildMenuItem(
-                    //   context: context,
-                    //   icon: Icons.event_note_sharp,
-                    //   title: 'My Order',
-                    //   routeName: AppRoutes.orderstaus,
-                    // ),
                   ],
                 ),
               ),
@@ -270,44 +257,46 @@ class _DashboardState extends State<Dashboard> {
             DashboardHeader(onSortPressed: _openSortDrawer),
             KitchenToggleButtons(onToggle: _onKitchenTypeChanged),
             const SizedBox(height: 10),
+
             // ---------------- DATE & TIME FILTER ROW ----------------
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                // Date Filter Button
-                InkWell(
-                  onTap: pickDate,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade200,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.calendar_today, size: 18),
-                        const SizedBox(width: 5),
-                        Text(
-                          "Date: $formattedDate",
-                          style: Custom_Textstyle.bodyXSmall(
-                            fontWeight: FontWeight.bold,
-                            color: Custom_Color.black,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Date Filter Button
+                  InkWell(
+                    onTap: pickDate,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 15,
+                        horizontal: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade200,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.calendar_today, size: 18),
+                          const SizedBox(width: 5),
+                          Text(
+                            "Date: $formattedDate",
+                            style: Custom_Textstyle.bodyXSmall(
+                              fontWeight: FontWeight.bold,
+                              color: Custom_Color.black,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                // Time Filter Button
-                InkWell(
-                  onTap: pickTime,
-                  child: Container(
+                   SizedBox(width: 5,),
+                   // Time Slot Dropdown
+                  Container(
                     padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 12,
+                      vertical: 0,
+                      horizontal: 8,
                     ),
                     decoration: BoxDecoration(
                       color: Colors.grey.shade200,
@@ -317,25 +306,46 @@ class _DashboardState extends State<Dashboard> {
                       children: [
                         const Icon(Icons.access_time, size: 18),
                         const SizedBox(width: 5),
-                        Text(
-                          "Time: $hour:${minute} $amPm",
-                          style: Custom_Textstyle.bodyXSmall(
-                            fontWeight: FontWeight.bold,
-                            color: Custom_Color.black,
+                        DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            value: selectedTimeSlot,
+                            icon: const Icon(Icons.keyboard_arrow_down),
+                            style: Custom_Textstyle.bodyXSmall(
+                              fontWeight: FontWeight.bold,
+                              color: Custom_Color.black,
+                            ),
+                            items: timeSlots
+                                .map(
+                                  (slot) => DropdownMenuItem<String>(
+                                    value: slot,
+                                    child: Text(
+                                      slot,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (value) {
+                              if (value == null) return;
+                              setState(() {
+                                selectedTimeSlot = value;
+                              });
+                            },
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 10),
+
             // Show card based on toggle selection (scrollable only)
             Expanded(
               child: _selectedKitchenType == 'Workplace/Society'
-                  ? WorkplaceCard()
-                  : TravelCard(),
+                  ? const WorkplaceCard()
+                  : const TravelCard(),
             ),
           ],
         ),

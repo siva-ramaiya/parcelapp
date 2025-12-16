@@ -365,8 +365,8 @@ class _CartScreenState extends State<CartScreen> {
                   ],
                 ),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  mainAxisAlignment: MainAxisAlignment.start,
+                   children: [
                     Checkbox(
                       value: item.checked,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -376,84 +376,75 @@ class _CartScreenState extends State<CartScreen> {
                         cartProvider.toggleChecked(item);
                       },
                     ),
-                    SizedBox(width: 5 * 0.5),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      child: Image.asset(
-                        item.image,
-                        height: 40,
-                        width: 40,
-                        fit: BoxFit.cover,
-                      ),
+                     SizedBox(width: 10),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Custom_Textstyle.bodySmall(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        SizedBox(height: 5),
+                        Text(
+                          '₹ ${item.price}',
+                          style: TextStyle(
+                            color: Colors.green.shade700,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12 * 1.05,
+                            fontFamily: "Inter",
+                          ),
+                        ),
+
+                      ],
                     ),
-                    SizedBox(width: 5),
+                    SizedBox(width: 40),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Row(
                         children: [
-                          Text(
-                            item.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Custom_Textstyle.bodySmall(
-                              color: Colors.black,
-                              fontWeight: FontWeight.w600,
+                          _qtyButton(
+                            color: Colors.red,
+                            icon: Icons.remove,
+                            onTap: () {
+                              if (item.qty > 1) {
+                                cartProvider.updateQty(item, item.qty - 1);
+                              }
+                            },
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5),
+                            child: Text(
+                              '${item.qty}',
+                              style: Custom_Textstyle.caption(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
-                          SizedBox(height: 5),
-                          Text(
-                            '₹ ${item.price}',
-                            style: TextStyle(
-                              color: Colors.green.shade700,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 12 * 1.05,
-                              fontFamily: "Inter",
-                            ),
+                          _qtyButton(
+                            color: Colors.green,
+                            icon: Icons.add,
+                            onTap: () {
+                              cartProvider.updateQty(item, item.qty + 1);
+                            },
                           ),
-                          SizedBox(height: 5),
-                          Row(
-                            children: [
-                              _qtyButton(
-                                color: Colors.red,
-                                icon: Icons.remove,
-                                onTap: () {
-                                  if (item.qty > 1) {
-                                    cartProvider.updateQty(item, item.qty - 1);
-                                  }
-                                },
-                              ),
-                              Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 5),
-                                child: Text(
-                                  '${item.qty}',
-                                  style: Custom_Textstyle.caption(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              _qtyButton(
-                                color: Colors.green,
-                                icon: Icons.add,
-                                onTap: () {
-                                  cartProvider.updateQty(item, item.qty + 1);
-                                },
-                              ),
-                              const Spacer(),
-                              IconButton(
-                                onPressed: () {
-                                  cartProvider.removeItem(item);
-                                },
-                                icon: Icon(
-                                  Icons.delete,
-                                  color: Colors.red.shade400,
-                                  size: 20,
-                                ),
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(),
-                                iconSize: 15,
-                              ),
-                            ],
+                          const Spacer(),
+                          IconButton(
+                            onPressed: () {
+                              cartProvider.removeItem(item);
+                            },
+                            icon: Icon(
+                              Icons.delete,
+                              color: Colors.red.shade400,
+                              size: 20,
+                            ),
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            iconSize: 15,
                           ),
                         ],
                       ),
@@ -470,14 +461,39 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Widget _buildSummaryCard(CartProvider cartProvider) {
-    final subtotal = cartProvider.itemsTotal;
-    final total = (cartProvider.itemsTotal - discount).clamp(0, 1 << 31);
+    // base values
+    final checkedItems =
+    cartProvider.items.where((e) => e.checked).toList();
+    if (checkedItems.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    final mainItem = checkedItems.first;
+    final mainItemAmount = (mainItem.price * mainItem.qty).toDouble();
+
+    final subtotal = cartProvider.itemsTotal.toDouble();
+
+    final gstOnFood = subtotal * 0.05;        // 5%
+    const platformFee = 10.0;                 // flat
+    final gstOnPlatform = platformFee * 0.18; // 18%
+    final paymentFee =
+        (subtotal + gstOnFood + platformFee + gstOnPlatform) * 0.02; // 2%
+
+    final total = subtotal +
+        gstOnFood +
+        platformFee +
+        gstOnPlatform +
+        paymentFee -
+        discount;
+
+    String r(double v) => v.toStringAsFixed(2);
+
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(5),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(5),
+        borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -490,31 +506,50 @@ class _CartScreenState extends State<CartScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Payment Summary',
+            'Billing Summary',
             style: Custom_Textstyle.bodySmall(
               color: Colors.black,
               fontWeight: FontWeight.bold,
             ),
           ),
-          SizedBox(height: 5),
-          _summaryRow('Total Items', '₹ ${cartProvider.itemsTotal}'),
+          const SizedBox(height: 8),
+
+          // Main item line (like "Chilly Chicken  ₹110.00")
           _summaryRow(
-            'Delivery Fee',
-            'Free',
-            valueColor: Custom_Color.primaryColor,
+            mainItem.name,
+            '₹${r(mainItemAmount)}',
+          ),
+          const SizedBox(height: 4),
+
+          _summaryRow(
+            'GST on Food (5%)',
+            '₹${r(gstOnFood)}',
           ),
           _summaryRow(
-            'Discount',
-            '-₹ $discount',
-            valueColor: Custom_Color.primaryColor,
+            'Platform Fee',
+            '₹${r(platformFee)}',
           ),
-          Divider(height: 5, thickness: 1),
-          _summaryRow('Total', '₹ $total', isBold: true, big: true),
+          _summaryRow(
+            'GST on Platform Fee (18%)',
+            '₹${r(gstOnPlatform)}',
+          ),
+          _summaryRow(
+            'Payment Processing Fee (Razorpay 2%)',
+            '₹${r(paymentFee)}',
+          ),
+
+          const Divider(height: 16, thickness: 1),
+
+          _summaryRow(
+            'Total',
+            '₹${r(total)}',
+            isBold: true,
+            big: true,
+          ),
         ],
       ),
     );
   }
-
   Widget _qtyButton({
     required IconData icon,
     required VoidCallback onTap,

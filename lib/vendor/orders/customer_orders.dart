@@ -12,7 +12,7 @@ class VendorOrderTracking extends StatefulWidget {
 
 class _VendorOrderTrackingState extends State<VendorOrderTracking>
     with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+  late TabController _tabController; // for Bought / Sold
 
   final List<Map<String, dynamic>> newOrders = [
     {
@@ -40,7 +40,7 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
 
   final List<Map<String, dynamic>> completOrders = [
     {
-      'id': '#ORD12345',
+      'id': '#ORD12347',
       'status': 'Completed',
       'items': '3 Items',
       'date': 'Oct 28, 2023',
@@ -53,7 +53,8 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    // 2 main tabs: Bought, Sold
+    _tabController = TabController(length: 2, vsync: this);
   }
 
   @override
@@ -113,7 +114,7 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
                 ),
                 const SizedBox(height: 10),
                 ...orderItems.map(
-                  (item) => ListTile(
+                      (item) => ListTile(
                     title: Text(item['name']),
                     subtitle: Text("Qty: ${item['quantity']}"),
                     trailing: Text("\$${item['price']}"),
@@ -183,10 +184,8 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
                       ),
                       child: Text(
                         order['status'],
-                        style: TextStyle(
-                          color: isPaid
-                              ? const Color.fromARGB(255, 255, 255, 255)
-                              : const Color.fromARGB(255, 255, 255, 255),
+                        style: const TextStyle(
+                          color: Colors.white,
                           fontSize: 12,
                         ),
                       ),
@@ -233,7 +232,7 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
                   );
                 },
                 child: const Text(
-                  "Recived",
+                  "Received",
                   style: TextStyle(color: Colors.white),
                 ),
               ),
@@ -265,11 +264,62 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
     );
   }
 
+  /// INNER TAB VIEW (Ordered / Completed) FOR BOUGHT OR SOLD
+  Widget _buildInnerTabs({required bool isBought}) {
+    // Choose data lists for this main tab
+    final List<Map<String, dynamic>> orderedList =
+    isBought ? newOrders : newOrders; // adjust as needed
+    final List<Map<String, dynamic>> completedList =
+    isBought ? acceptedOrders : completOrders;
+
+    return DefaultTabController(
+      length: 2, // Ordered, Completed
+      child: Column(
+        children: [
+          Container(
+            color: Colors.white,
+            child: const TabBar(
+              indicatorColor: Custom_Color.primaryColor,
+              labelColor: Colors.orange,
+              unselectedLabelColor: Colors.grey,
+              tabs: [
+                Tab(text: "Ordered"),
+                Tab(text: "Completed"),
+              ],
+            ),
+          ),
+          Expanded(
+            child: TabBarView(
+              children: [
+                // Ordered tab
+                orderedList.isEmpty
+                    ? const Center(child: Text("No ordered records found"))
+                    : ListView.builder(
+                  itemCount: orderedList.length,
+                  itemBuilder: (_, i) =>
+                      _buildOrderCard(orderedList[i], isPaid: true),
+                ),
+                // Completed tab
+                completedList.isEmpty
+                    ? const Center(child: Text("No completed records found"))
+                    : ListView.builder(
+                  itemCount: completedList.length,
+                  itemBuilder: (_, i) =>
+                      _buildOrderCard(completedList[i], isPaid: true),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: ParcelAppbar(
-        title: 'Customer Order',
+        title: 'Order Status',
         leadingIcon: (Icons.arrow_back_ios_new),
         onLeadingPressed: () {
           Navigator.pushReplacementNamed(context, '/mainscreen');
@@ -277,17 +327,20 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
       ),
       body: Column(
         children: [
+          // MAIN TABS: BOUGHT / SOLD
           Container(
-            color: Colors.white,
+            color: Custom_Color.primaryColor,
             child: TabBar(
+
+              indicatorSize: TabBarIndicatorSize.tab,
               controller: _tabController,
-              indicatorColor: Custom_Color.primaryColor,
-              labelColor: Colors.orange,
+              indicatorColor: Colors.orange,
+              labelColor: Colors.white,
               unselectedLabelColor: Colors.grey,
+              labelStyle: Custom_Textstyle.bodyLarge(color: Colors.white, fontWeight: FontWeight.bold),
               tabs: const [
-                Tab(text: "New Orders"),
-                Tab(text: "Accepted Orders"),
-                Tab(text: "Sold Orders"),
+                Tab(text: "Bought"),
+                Tab(text: "Sold"),
               ],
             ),
           ),
@@ -296,29 +349,11 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
             child: TabBarView(
               controller: _tabController,
               children: [
-                newOrders.isEmpty
-                    ? const Center(child: Text("No new orders found"))
-                    : ListView.builder(
-                        itemCount: newOrders.length,
-                        itemBuilder: (_, i) =>
-                            _buildOrderCard(newOrders[i], isPaid: true),
-                      ),
+                // Bought -> inner Ordered / Completed
+                _buildInnerTabs(isBought: true),
 
-                acceptedOrders.isEmpty
-                    ? const Center(child: Text("No accepted orders found"))
-                    : ListView.builder(
-                        itemCount: acceptedOrders.length,
-                        itemBuilder: (_, i) =>
-                            _buildOrderCard(acceptedOrders[i], isPaid: true),
-                      ),
-
-                completOrders.isEmpty
-                    ? const Center(child: Text("No sold orders found"))
-                    : ListView.builder(
-                        itemCount: completOrders.length,
-                        itemBuilder: (_, i) =>
-                            _buildOrderCard(completOrders[i], isPaid: false),
-                      ),
+                // Sold -> inner Ordered / Completed
+                _buildInnerTabs(isBought: false),
               ],
             ),
           ),

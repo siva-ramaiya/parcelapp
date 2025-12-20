@@ -22,8 +22,7 @@ class _MainScreenState extends State<MainScreen> {
   static final List<Widget> _widgetOptions = <Widget>[
     const Dashboard(),
     const CartScreen(),
-    const MyOrder(),
-    const VendorProfile(),
+     const VendorProfile(),
   ];
 
   void _onItemTapped(int index) {
@@ -41,9 +40,8 @@ class _MainScreenState extends State<MainScreen> {
         return 'Dashboard';
       case 1:
         return 'Cart';
+
       case 2:
-        return 'Orders';
-      case 3:
         return 'vprofile';
       default:
         return 'Dashboard';
@@ -67,11 +65,9 @@ class _MainScreenState extends State<MainScreen> {
       case AppRoutes.cart:
         newIndex = 1;
         break;
-      case AppRoutes.orderstaus:
-        newIndex = 2;
-        break;
+
       case AppRoutes.vprofile:
-        newIndex = 3;
+        newIndex = 2;
         break;
     }
 
@@ -143,11 +139,7 @@ class _MainScreenState extends State<MainScreen> {
                 activeIcon: Icon(CupertinoIcons.bag_fill),
                 label: 'Cart',
               ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.track_changes_outlined),
-                activeIcon: Icon(Icons.track_changes),
-                label: 'Orders',
-              ),
+
               BottomNavigationBarItem(
                 icon: Icon(CupertinoIcons.person),
                 activeIcon: Icon(CupertinoIcons.person_solid),

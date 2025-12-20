@@ -77,6 +77,11 @@ class ReferralProgramScreen extends StatelessWidget {
                     title: 'Dashboard',
                     value: '15',
                     subtitle: 'Referrals Completed',
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Coming soon'),duration: Duration(seconds: 2),),
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -86,6 +91,11 @@ class ReferralProgramScreen extends StatelessWidget {
                     value: '200',
                     subtitle: 'Earnings From Referrals',
                     isEarnings: true,
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Coming soon'),duration: Duration(seconds: 2),),
+                      );
+                    },
                   ),
                 ),
               ],
@@ -170,63 +180,68 @@ class ReferralProgramScreen extends StatelessWidget {
     required String value,
     required String subtitle,
     bool isEarnings = false,
+    VoidCallback? onTap,
   }) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            spreadRadius: 1,
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: Custom_Textstyle.labelMedium(
-              color: Colors.grey.shade600,
-              fontWeight: FontWeight.w500,
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.1),
+              spreadRadius: 1,
+              blurRadius: 4,
+              offset: const Offset(0, 2),
             ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                value,
-                style: Custom_Textstyle.bodySmall(
-                  color: Custom_Color.primaryColor,
-                  fontWeight: FontWeight.bold,
-                ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: Custom_Textstyle.labelMedium(
+                color: Colors.grey.shade600,
+                fontWeight: FontWeight.w500,
               ),
-              if (isEarnings) ...[
-                const SizedBox(width: 4),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
                 Text(
-                  'Tokens',
-                  style: Custom_Textstyle.caption(
-                    color: Colors.grey.shade600,
+                  value,
+                  style: Custom_Textstyle.bodySmall(
+                    color: Custom_Color.primaryColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                if (isEarnings) ...[
+                  const SizedBox(width: 4),
+                  Text(
+                    'Tokens',
+                    style: Custom_Textstyle.caption(
+                      color: Colors.grey.shade600,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ],
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            subtitle,
-            style: Custom_Textstyle.caption(
-              color: Colors.grey.shade600,
-              fontWeight: FontWeight.bold,
             ),
-          ),
-        ],
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: Custom_Textstyle.caption(
+                color: Colors.grey.shade600,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

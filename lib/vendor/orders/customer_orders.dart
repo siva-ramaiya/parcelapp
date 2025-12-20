@@ -149,7 +149,8 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
   }
 
   // ORDER CARD UI
-  Widget _buildOrderCard(Map<String, dynamic> order, {bool isPaid = true}) {
+  Widget _buildOrderCard(Map<String, dynamic> order,
+      {bool isPaid = true, bool isSoldTab = false}) {
     return Card(
       elevation: 5,
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -215,7 +216,8 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
 
             const SizedBox(height: 16),
 
-            if (order['status'] == 'In Transit') ...[
+            // Action buttons differ for Bought vs Sold tabs
+            if (!isSoldTab && order['status'] == 'In Transit') ...[
               const Divider(),
               const SizedBox(height: 12),
               ElevatedButton(
@@ -236,7 +238,7 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
                   style: TextStyle(color: Colors.white),
                 ),
               ),
-            ] else if (order['status'] == 'Accepted') ...[
+            ] else if (!isSoldTab && (order['status'] == 'Accepted') ||order['status'] == 'Completed')...[
               const Divider(),
               const SizedBox(height: 12),
               ElevatedButton(
@@ -257,6 +259,29 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
                   style: TextStyle(color: Colors.white),
                 ),
               ),
+            ]
+            else if (isSoldTab &&
+                order['status'] == 'In Transit' )...[
+              const Divider(),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.orange,
+                  minimumSize: const Size(double.infinity, 45),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Order marked as Delivered")),
+                  );
+                },
+                child: const Text(
+                  "Delivered",
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
             ],
           ],
         ),
@@ -268,9 +293,9 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
   Widget _buildInnerTabs({required bool isBought}) {
     // Choose data lists for this main tab
     final List<Map<String, dynamic>> orderedList =
-    isBought ? newOrders : newOrders; // adjust as needed
+        isBought ? newOrders : newOrders; // adjust as needed
     final List<Map<String, dynamic>> completedList =
-    isBought ? acceptedOrders : completOrders;
+        isBought ? acceptedOrders : completOrders;
 
     return DefaultTabController(
       length: 2, // Ordered, Completed
@@ -295,18 +320,24 @@ class _VendorOrderTrackingState extends State<VendorOrderTracking>
                 orderedList.isEmpty
                     ? const Center(child: Text("No ordered records found"))
                     : ListView.builder(
-                  itemCount: orderedList.length,
-                  itemBuilder: (_, i) =>
-                      _buildOrderCard(orderedList[i], isPaid: true),
-                ),
+                        itemCount: orderedList.length,
+                        itemBuilder: (_, i) => _buildOrderCard(
+                              orderedList[i],
+                              isPaid: true,
+                              isSoldTab: !isBought,
+                            ),
+                      ),
                 // Completed tab
                 completedList.isEmpty
                     ? const Center(child: Text("No completed records found"))
                     : ListView.builder(
-                  itemCount: completedList.length,
-                  itemBuilder: (_, i) =>
-                      _buildOrderCard(completedList[i], isPaid: true),
-                ),
+                        itemCount: completedList.length,
+                        itemBuilder: (_, i) => _buildOrderCard(
+                              completedList[i],
+                              isPaid: true,
+                              isSoldTab: !isBought,
+                            ),
+                      ),
               ],
             ),
           ),

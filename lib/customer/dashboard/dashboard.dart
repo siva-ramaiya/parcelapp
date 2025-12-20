@@ -193,7 +193,7 @@ class _DashboardState extends State<Dashboard> {
                     _buildMenuItem(
                       context: context,
                       icon: Icons.credit_card,
-                      title: 'OrderStatus',
+                      title: 'Order Status',
                       routeName: AppRoutes.neworder,
                     ),
                     _buildMenuItem(
